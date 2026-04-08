@@ -20,11 +20,11 @@ function brew_install() {
         echo "Usage: brew_install [-q] package_name"
     fi
 
-    if [[ ! -e /usr/local/bin/$1 ]]; then
+    if ! brew ls --versions "$1" >/dev/null 2>&1; then
         if [ "$quiet" = false ]; then
             echo "Installing $1"
         fi
-        brew install $1
+        brew install "$1"
     else
         if [ "$quiet" = false ]; then
             echo "You have installed $1"

@@ -1,19 +1,20 @@
 source basic.sh
+BREW_PREFIX="$(brew --prefix)"
 
 # Homebrew
 # ---------------
-brew cask install sogouinput
-sogou_base="/usr/local/Caskroom/sogouinput"
+brew install --cask sogouinput
+sogou_base="$BREW_PREFIX/Caskroom/sogouinput"
 sogou_version="$sogou_base/"`ls "$sogou_base"`
 sogou_app="$sogou_version/"`ls $sogou_version | grep .app | tail -n 1`
 open "$sogou_app"
 
 # Extension for preview
-brew cask install qlcolorcode qlstephen qlmarkdown quicklook-json webpquicklook provisionql quicklookapk
-brew cask install --appdir='/usr/local/bin' qlimagesize qlvideo # Avoid password
+brew install --cask qlcolorcode qlstephen qlmarkdown quicklook-json webpquicklook provisionql quicklookapk
+brew install --cask qlimagesize qlvideo
 
 # Zip tool
-brew cask install the-unarchiver
+brew install --cask the-unarchiver
 
 # Install applications
 # ---------------
@@ -93,8 +94,8 @@ pip3 install --user --upgrade --trusted-host pypi.python.org PyYAML
 
 # Gem update
 sudo gem update --system 2.7.6
-sudo gem install -n /usr/local/bin cocoapods
-sudo gem install -n /usr/local/bin cocoapods-plugins
+sudo gem install -n "$BREW_PREFIX/bin" cocoapods
+sudo gem install -n "$BREW_PREFIX/bin" cocoapods-plugins
 sudo gem install colored
 
 # nvm & npm install

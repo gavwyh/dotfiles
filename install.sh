@@ -1,11 +1,12 @@
-#!/bin/sh
+#!/bin/bash
 source basic.sh
+BREW_PREFIX="$(brew --prefix)"
 
-if [[ ! -e /usr/local/bin/sslocal ]]; then
+if ! command -v sslocal >/dev/null 2>&1; then
     brew install shadowsocks-libev
     brew services start shadowsocks-libev
-    ln -s /usr/local/opt/shadowsocks-libev/bin/ss-local /usr/local/bin/sslocal
-    ln -s /usr/local/opt/shadowsocks-libev/bin/ss-server /usr/local/bin/ss-server
+    ln -sf "$BREW_PREFIX/opt/shadowsocks-libev/bin/ss-local" "$BREW_PREFIX/bin/sslocal"
+    ln -sf "$BREW_PREFIX/opt/shadowsocks-libev/bin/ss-server" "$BREW_PREFIX/bin/ss-server"
 else
     echo "You have installed shadowsocks"
 fi
@@ -19,7 +20,7 @@ else
 fi
 
 if [[ ! -e /Applications/iTerm.app ]]; then
-    brew cask install iterm2
+    brew install --cask iterm2
     defaults delete com.googlecode.iterm2
     ln -s ~/.macbootstrap/config/com.googlecode.iterm2.plist $HOME/Library/Preferences
     # config background image location
@@ -32,19 +33,19 @@ else
 fi
 
 if [[ ! -e /Applications/SourceTree.app ]]; then
-    brew cask install sourcetree
+    brew install --cask sourcetree
 else
     echo "You have installed SourceTree"
 fi
 
 if [[ ! -e /Applications/WeChat.app ]]; then
-    brew cask install wechat
+    brew install --cask wechat
 else
     echo "You have installed WeChat"
 fi
 
 if [[ ! -e /Applications/Google\ Chrome.app ]]; then
-    brew cask install google-chrome
+    brew install --cask google-chrome
 
     # Set Chrome as default browser
     git clone https://github.com/kerma/defaultbrowser ./tools/defaultbrowser
@@ -56,7 +57,7 @@ else
 fi
 
 if [[ ! -e /Applications/Visual\ Studio\ Code.app ]]; then
-    brew cask install visual-studio-code
+    brew install --cask visual-studio-code
     sh ./vscode/setup.sh
 else
     echo "You have installed vscode"
@@ -76,16 +77,16 @@ else
 fi
 
 # install coreutils
-if [[ ! -e /usr/local/opt/coreutils ]]; then
+if [[ ! -e "$BREW_PREFIX/opt/coreutils" ]]; then
     brew install coreutils
-    cp /usr/local/opt/coreutils/libexec/gnubin/gls /usr/local/opt/coreutils/libexec/gnubin/ls
+    cp "$BREW_PREFIX/opt/coreutils/libexec/gnubin/gls" "$BREW_PREFIX/opt/coreutils/libexec/gnubin/ls"
 else
     echo "You have installed coreutils"
 fi
 
 # install jetbrain toolbox
 if [[ ! -e /Applications/JetBrains\ Toolbox.app ]]; then
-    brew cask install jetbrains-toolbox
+    brew install --cask jetbrains-toolbox
 else
     echo "You have installed JetBrains Toolbox"
 fi
@@ -117,7 +118,7 @@ brew_install cloc
 $(brew --prefix)/opt/fzf/install --all
 
 # link git config
-mv ~/.gitconfig ~/.gitconfig_backup
+backup_file ~/.gitconfig
 backup_file ~/.gitattributes
 ln -s ~/.macbootstrap/git-config/.gitconfig ~/.gitconfig
 ln -s ~/.macbootstrap/git-config/.gitattributes ~/.gitattributes
@@ -146,7 +147,7 @@ backup_file ~/.eslintrc
 ln -s ~/.macbootstrap/.eslintrc.js ~/.eslintrc.js
 
 # Ranger configuration
-if [[ ! -e $HEME/.config/ranger ]]; then
+if [[ ! -e $HOME/.config/ranger ]]; then
     mkdir -p $HOME/.config/ranger
 fi
 old_commands_py=$HOME/.config/ranger/commands.py
@@ -173,4 +174,3 @@ ln -s ~/.macbootstrap/zsh-config/ssh_config ~/.ssh/config
 # Personal
 ./install-steps/personal.sh
 ./personal.sh
-
